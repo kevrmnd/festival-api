@@ -1,29 +1,34 @@
 package com.ada.festival.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+// import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+// import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+// import jakarta.persistence.JoinColumn;
+// import jakarta.persistence.ManyToOne;
 
-@JsonPropertyOrder ({ "id", "nom", "jour", "heure" })
+@Entity
 public class Artiste {
-    private final int id;
-    private final String nom;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    private String nom;
     private String jour;
     private String heure;
-    // WRITE_ONLY : on peut envoyer genreId et sceneId dans un POST, mais on ne les renvoie pas.
-    // @JsonIgnore les bloquait dans les deux sens, et POST /artistes répondait 400.
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private int genreId;
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private int sceneId;
+    // @Column(name = "genre_id")
+    private Integer genreId;
+    // @ManyToOne(fetch = FetchType.LAZY)
+    // @JoinColumn(name = "genre_id", insertable = false, updatable = false)
+    // private Genre genre;
+    // @Column(name = "scene_id")
+    private Integer sceneId;
+    // @ManyToOne(fetch = FetchType.LAZY)
+    // @JoinColumn(name = "scene_id", insertable = false, updatable = false)
+    // private Genre scene;
 
-    public Artiste(int id, String nom, String jour, String heure, int genreId, int sceneId) {
-        this.id = id;
-        this.nom = nom;
-        this.jour = jour;
-        this.heure = heure;
-        this.genreId = genreId;
-        this.sceneId = sceneId;
-    }
+    public Artiste() {}
 
     public int getId() { return id; }
     public String getNom() { return nom; }
@@ -32,6 +37,7 @@ public class Artiste {
     public int getGenreId() { return genreId; }
     public int getSceneId() { return sceneId; }
 
-    public void setJour(String jour) { this.jour = jour; }
-    public void setHeure(String heure) { this.heure = heure; }
+    public String describe() {
+        return "#" + id + " " + nom + " - " + jour + " " + heure;
+    }
 }

@@ -30,6 +30,14 @@ public class Artiste {
 
     public Artiste() {}
 
+    public Artiste(String nom, String jour, String heure, Integer genreId, Integer sceneId){
+        this.nom = nom;
+        this.jour = jour;
+        this.heure = heure;
+        this.genreId = genreId;
+        this.sceneId = sceneId;
+    }
+
     public int getId() { return id; }
     public String getNom() { return nom; }
     public String getJour() { return jour; }
@@ -39,5 +47,13 @@ public class Artiste {
 
     public String describe() {
         return "#" + id + " " + nom + " - " + jour + " " + heure;
+    }
+
+    public void setJour(String jour) {
+        this.jour = jour;
+    }
+
+    public void setHeure(String heure) {
+       this.heure = heure;
     }
 }

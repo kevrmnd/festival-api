@@ -34,13 +34,15 @@ public class ArtisteService {
     }
 
     public List<Artiste> findByNom(String text) {
-        List<Artiste> result = new ArrayList<>();
-        for (Artiste artiste : artisteRepository.findAll()) {
-            if (artiste.getNom().toLowerCase().contains(text.toLowerCase())) {
-                result.add(artiste);
-            }
-        }
-        return result;
+        return artisteRepository.findByNomContainingIgnoreCase(text);
+
+        // List<Artiste> result = new ArrayList<>();
+        // for (Artiste artiste : artisteRepository.findAll()) {
+        //     if (artiste.getNom().toLowerCase().contains(text.toLowerCase())) {
+        //         result.add(artiste);
+        //     }
+        // }
+        // return result;
     }
 
     public List<Artiste> findByJour(String text) {
@@ -108,16 +110,16 @@ public class ArtisteService {
         return artistsWithDetails;
     }
 
-    public void create(Artiste artiste){
-        artisteRepository.save(artiste);
-    }
+    // public void create(Artiste artiste){
+    //     artisteRepository.create(artiste);
+    // }
     
     public void delete(Artiste artiste){
         artisteRepository.delete(artiste);
     }    
 
-//    public void modify(Artiste artisteAModifier, ArtisteRequest request){
-//        artisteAModifier.setJour(request.jour());
-//        artisteAModifier.setHeure(request.heure());
-//    }
+    // public void modify(Artiste artisteAModifier, ArtisteRequest request){
+    //     artisteAModifier.setJour(request.jour());
+    //     artisteAModifier.setHeure(request.heure());
+    // }
 }

@@ -54,31 +54,31 @@ public class ArtisteService {
          return artisteRepository.findOneByNomContainingIgnoreCase(text);
     }
 
-    public List<ArtisteDetail> withDetails(List<Artiste> artistes) {
-        List<Scene> scenes = sceneRepository.findAll();
-        List<Genre> genres = genreRepository.findAll();
+//    public List<ArtisteDetail> withDetails(List<Artiste> artistes) {
+//        List<Scene> scenes = sceneRepository.findAll();
+//        List<Genre> genres = genreRepository.findAll();
 
-        List<ArtisteDetail> artistsWithDetails = new ArrayList<>();
-        for (Artiste artiste : artistes) {
-            Scene artisteScene = null;
-            for (Scene scene : scenes) {
-                if (scene.getId() == artiste.getSceneId()) {
-                    artisteScene = scene;
-                    break;
-                }
-            }
-            Genre artisteGenre = null;
-            for (Genre genre : genres) {
-                if (genre.getId() == artiste.getGenreId()) {
-                    artisteGenre = genre;
-                    break;
-                }
-            }
-            ArtisteDetail artisteDetail = new ArtisteDetail(artiste, artisteGenre, artisteScene);
-            artistsWithDetails.add(artisteDetail);
-        }
-        return artistsWithDetails;
-    }
+//        List<ArtisteDetail> artistsWithDetails = new ArrayList<>();
+//        for (Artiste artiste : artistes) {
+//            Scene artisteScene = null;
+//            for (Scene scene : scenes) {
+//                if (scene.getId() == artiste.getScene()) {
+//                    artisteScene = scene;
+//                    break;
+//                }
+//            }
+//            Genre artisteGenre = null;
+//            for (Genre genre : genres) {
+//                if (genre.getId() == artiste.getGenre()) {
+//                    artisteGenre = genre;
+//                    break;
+//                }
+//            }
+//            ArtisteDetail artisteDetail = new ArtisteDetail(artiste, artisteGenre, artisteScene);
+//            artistsWithDetails.add(artisteDetail);
+//        }
+//        return artistsWithDetails;
+//    }
 
      public void create(Artiste artiste){
          artisteRepository.save(artiste);

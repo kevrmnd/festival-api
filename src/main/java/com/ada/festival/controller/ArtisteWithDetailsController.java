@@ -30,41 +30,41 @@ public class ArtisteWithDetailsController {
         this.genreService = genreService;
     }
     
-    @GetMapping
-    public ResponseEntity<Object> getArtistes(
-        @RequestParam(required = false) String nom,
-        @RequestParam(required = false) String jour,
-        @RequestParam(required = false) String scene,
-        @RequestParam(required = false) String genre
-    ) {
-        List<ArtisteDetail> artistesWithDetails;
-
-        if (nom != null) {
-            artistesWithDetails = service.withDetails(service.findByNom(nom));
-        } else if (jour != null) {
-            artistesWithDetails = service.withDetails(service.findByJour(jour));
-        } else if (scene != null) {
-            Scene foundScene = sceneService.findOneByNom(scene);    
-            if (foundScene == null) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "Aucune scene ne correspond à votre recherche"));
-            }
-            artistesWithDetails = service.withDetails(service.findByScene(foundScene.getId()));
-        } else if (genre != null) {
-            Genre foundGenre = genreService.findOneByNom(genre);    
-            if (foundGenre == null) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "Aucune genre ne correspond à votre recherche"));
-            }
-            artistesWithDetails = service.withDetails(service.findByGenre(foundGenre.getId()));
-        } else {
-            artistesWithDetails = service.withDetails(service.findAll());
-        }
-
-        if (artistesWithDetails.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(Map.of("error", "Aucun artiste ne correspond à votre recherche"));
-        }
-        return ResponseEntity.ok(artistesWithDetails);
-    }
+//    @GetMapping
+//    public ResponseEntity<Object> getArtistes(
+//        @RequestParam(required = false) String nom,
+//        @RequestParam(required = false) String jour,
+//        @RequestParam(required = false) String scene,
+//        @RequestParam(required = false) String genre
+//    ) {
+//        List<ArtisteDetail> artistesWithDetails;
+//
+//        if (nom != null) {
+//            artistesWithDetails = service.withDetails(service.findByNom(nom));
+//        } else if (jour != null) {
+//            artistesWithDetails = service.withDetails(service.findByJour(jour));
+//        } else if (scene != null) {
+//            Scene foundScene = sceneService.findOneByNom(scene);
+//            if (foundScene == null) {
+//                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+//                    .body(Map.of("error", "Aucune scene ne correspond à votre recherche"));
+//            }
+//            artistesWithDetails = service.withDetails(service.findByScene(foundScene.getId()));
+//        } else if (genre != null) {
+//            Genre foundGenre = genreService.findOneByNom(genre);
+//            if (foundGenre == null) {
+//                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+//                    .body(Map.of("error", "Aucune genre ne correspond à votre recherche"));
+//            }
+//            artistesWithDetails = service.withDetails(service.findByGenre(foundGenre.getId()));
+//        } else {
+//            artistesWithDetails = service.withDetails(service.findAll());
+//        }
+//
+//        if (artistesWithDetails.isEmpty()) {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+//                .body(Map.of("error", "Aucun artiste ne correspond à votre recherche"));
+//        }
+//        return ResponseEntity.ok(artistesWithDetails);
+//    }
 }

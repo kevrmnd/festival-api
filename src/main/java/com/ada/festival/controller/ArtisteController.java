@@ -56,18 +56,18 @@ public class ArtisteController {
         return ResponseEntity.status(HttpStatus.CREATED).body(artiste);
     }
 
-    @PutMapping("/{nom}")
-    public ResponseEntity<?> modify(
-        @PathVariable String nom,
-        @RequestBody ArtisteRequest request
-    ){
-        Artiste artisteAModifier = service.findOneByNom(nom);
-        if(artisteAModifier == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Artiste introuvable"));
-        }
-        service.modify(artisteAModifier, request);
-        return ResponseEntity.status(HttpStatus.OK).body(artisteAModifier);
-    }
+//    @PutMapping("/{nom}")
+//    public ResponseEntity<?> modify(
+//        @PathVariable String nom,
+//        @RequestBody ArtisteRequest request
+//    ){
+//        Artiste artisteAModifier = service.findOneByNom(nom);
+//        if(artisteAModifier == null) {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Artiste introuvable"));
+//        }
+//        service.modify(artisteAModifier, request);
+//        return ResponseEntity.status(HttpStatus.OK).body(artisteAModifier);
+//    }
 
     @DeleteMapping("/{nom}")
     public ResponseEntity<?> deleteArtiste(

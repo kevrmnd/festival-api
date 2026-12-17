@@ -109,15 +109,15 @@ public class ArtisteService {
     }
 
     public void create(Artiste artiste){
-        artisteRepository.create(artiste);
+        artisteRepository.save(artiste);
     }    
     
     public void delete(Artiste artiste){
         artisteRepository.delete(artiste);
     }    
 
-    public void modify(Artiste artisteAModifier, ArtisteRequest request){
-        artisteAModifier.setJour(request.jour());
-        artisteAModifier.setHeure(request.heure());
-    }
+//    public void modify(Artiste artisteAModifier, ArtisteRequest request){
+//        artisteAModifier.setJour(request.jour());
+//        artisteAModifier.setHeure(request.heure());
+//    }
 }

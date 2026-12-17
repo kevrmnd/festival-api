@@ -1,15 +1,21 @@
 package com.ada.festival.model;
 
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-@JsonPropertyOrder ({ "id", "nom", "description" })
+@Entity
 public class Genre {
-    private final int id;
-    private final String nom;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    private String nom;
     private String description;
 
-    public Genre(int id, String nom, String description){
-        this.id = id;
+    public Genre() {}
+
+    public Genre(String nom, String description){
         this.nom = nom;
         this.description = description;
     }

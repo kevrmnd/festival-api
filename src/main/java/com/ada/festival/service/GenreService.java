@@ -20,30 +20,20 @@ public class GenreService {
     public List<Genre> findAll(){ return genreRepository.findAll();}
 
     public List<Genre> findByNom(String text){
-        List<Genre> result = new ArrayList<>();
-        for (Genre genre : genreRepository.findAll()){
-            if (genre.getNom().toLowerCase().contains(text.toLowerCase())){
-                result.add(genre);
-            }
-        }
-        return result;
+        return genreRepository.findByNomContainingIgnoreCase(text);
     }
     
     public Genre findOneByNom(String text) {
-        for (Genre genre : genreRepository.findAll()) {
-            if (genre.getNom().toLowerCase().contains(text.toLowerCase())) {
-                return genre;
-            }
-        }
-        return null;
+        return genreRepository.findOneByNomIgnoreCase(text);
     }
         
     public void create(Genre genre){
-        genreRepository.create(genre);
+        genreRepository.save(genre);
     }
 
     public void modify(Genre genreAModifier, GenreRequest request){
         genreAModifier.setDescription(request.description());
+        genreRepository.save(genreAModifier);
     }
 
     public void delete(Genre genre){

@@ -10,11 +10,12 @@ public class Artiste {
     private String nom;
     private String jour;
     private String heure;
-     //    private Integer genreId;
+     @Column(name = "genre_id") private Integer genreId;
      @ManyToOne(fetch = FetchType.LAZY)
      @JoinColumn(name = "genre_id", insertable = false, updatable = false)
      private Genre genre;
-     //    private Integer sceneId;
+     @Column(name = "scene_id")
+     private Integer sceneId;
      @ManyToOne(fetch = FetchType.LAZY)
      @JoinColumn(name = "scene_id", insertable = false, updatable = false)
      private Scene scene;
@@ -33,6 +34,8 @@ public class Artiste {
     public String getNom() { return nom; }
     public String getJour() { return jour; }
     public String getHeure() { return heure; }
+    public Integer getSceneId() { return sceneId; }
+    public Genre getGenreId() { return genre; }
     public Genre getGenre() { return genre; }
     public Scene getScene() { return scene; }
 

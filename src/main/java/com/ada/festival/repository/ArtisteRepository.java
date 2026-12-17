@@ -9,4 +9,6 @@ import com.ada.festival.model.Artiste;
 
 public interface ArtisteRepository extends JpaRepository<Artiste, Integer> {
     public List<Artiste> findByNom(String text);
+
+    List<Artiste> findByNomContainingIgnoreCase(String text);
 }

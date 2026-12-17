@@ -21,26 +21,15 @@ public class SceneService {
     }
 
     public List<Scene> findByNom(String text) {
-        List<Scene> result = new ArrayList<>();
-        for (Scene scene : sceneRepository.findAll()) {
-            if (scene.getNom().toLowerCase().contains(text.toLowerCase())) {
-                result.add(scene);
-            }
-        }
-        return result;
+        return sceneRepository.findByNomContainingIgnoreCase(text);
     }
     
     public Scene findOneByNom(String text) {
-        for (Scene scene : sceneRepository.findAll()) {
-            if (scene.getNom().toLowerCase().contains(text.toLowerCase())) {
-                return scene;
-            }
-        }
-        return null;
+        return sceneRepository.findOneByNomIgnoreCase(text);
     }
     
     public void create(Scene scene){
-        sceneRepository.create(scene);
+        sceneRepository.save(scene);
     }    
 
     public void modify(Scene sceneAModifier, SceneRequest request){

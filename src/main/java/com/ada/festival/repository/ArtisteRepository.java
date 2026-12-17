@@ -8,5 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.ada.festival.model.Artiste;
 
 public interface ArtisteRepository extends JpaRepository<Artiste, Integer> {
-    public List<Artiste> findByNom(String text);
+    public List<Artiste> findByNomContainingIgnoreCase(String text);
 }

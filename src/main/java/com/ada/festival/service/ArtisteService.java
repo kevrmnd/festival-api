@@ -36,52 +36,22 @@ public class ArtisteService {
     public List<Artiste> findByNom(String text) {
         return artisteRepository.findByNomContainingIgnoreCase(text);
 
-        // List<Artiste> result = new ArrayList<>();
-        // for (Artiste artiste : artisteRepository.findAll()) {
-        //     if (artiste.getNom().toLowerCase().contains(text.toLowerCase())) {
-        //         result.add(artiste);
-        //     }
-        // }
-        // return result;
     }
 
     public List<Artiste> findByJour(String text) {
-        List<Artiste> result = new ArrayList<>();
-        for (Artiste artiste : artisteRepository.findAll()) {
-            if (artiste.getJour().toLowerCase().contains(text.toLowerCase())) {
-                result.add(artiste);
-            }
-        }
-        return result;
+        return artisteRepository.findByJourIgnoreCase(text);
     }
     
     public List<Artiste> findByScene(int sceneId) {
-        List<Artiste> result = new ArrayList<>();
-        for (Artiste artiste : artisteRepository.findAll()) {
-            if (artiste.getSceneId() == sceneId) {
-                result.add(artiste);
-            }
-        }
-        return result;
+        return artisteRepository.findBySceneId(sceneId);
     }
     
     public List<Artiste> findByGenre(int genreId) {
-        List<Artiste> result = new ArrayList<>();
-        for (Artiste artiste : artisteRepository.findAll()) {
-            if (artiste.getGenreId() == genreId) {
-                result.add(artiste);
-            }
-        }
-        return result;
+        return artisteRepository.findByGenreId(genreId);
     }
     
     public Artiste findOneByNom(String text) {
-        for (Artiste artiste : artisteRepository.findAll()) {
-            if (artiste.getNom().toLowerCase().contains(text.toLowerCase())) {
-                return artiste;
-            }
-        }
-        return null;
+         return artisteRepository.findOneByNomContainingIgnoreCase(text);
     }
 
     public List<ArtisteDetail> withDetails(List<Artiste> artistes) {
@@ -110,16 +80,17 @@ public class ArtisteService {
         return artistsWithDetails;
     }
 
-    // public void create(Artiste artiste){
-    //     artisteRepository.create(artiste);
-    // }
+     public void create(Artiste artiste){
+         artisteRepository.save(artiste);
+     }
     
     public void delete(Artiste artiste){
         artisteRepository.delete(artiste);
     }    
 
-    // public void modify(Artiste artisteAModifier, ArtisteRequest request){
-    //     artisteAModifier.setJour(request.jour());
-    //     artisteAModifier.setHeure(request.heure());
-    // }
+    public void modify(Artiste artisteAModifier, ArtisteRequest request){
+         artisteAModifier.setJour(request.jour());
+         artisteAModifier.setHeure(request.heure());
+         artisteRepository.save(artisteAModifier);
+    }
 }

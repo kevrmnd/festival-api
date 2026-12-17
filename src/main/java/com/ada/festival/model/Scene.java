@@ -24,10 +24,18 @@ public class Scene {
     }
 
     public int getId() { return id; }
+
     public String getNom() { return nom; }
+
     public int getCapacite() { return capacite; }
+
     public String getDescription() { return description; }
     
-    public void setCapacite(int capacite){ this.capacite = capacite; }
-    public void setDescription(String description){ this.description = description; }
+    public void setCapacite(int capacite){
+        this.capacite = capacite;
+    }
+
+    public void setDescription(String description){
+        this.description = description;
+    }
 }

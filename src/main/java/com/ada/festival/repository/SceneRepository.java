@@ -9,8 +9,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 public interface SceneRepository extends JpaRepository<Scene, Integer> {
-    public List<Scene>findByNomContainingIgnoreCase(String text);
-    public Scene findOneByNomContainingIgnoreCase(String text);
+   public List<Scene> findByNomContainingIgnoreCase(String text);
+    public Scene findOneByNomIgnoreCase(String text);
+
 
 //    public List<Scene> findAll() {
 //        return scenes;

@@ -21,11 +21,11 @@ public class SceneService {
     }
 
     public List<Scene> findByNom(String text) {
-        return SceneRepository.findByNomContainingIgnoreCase(text);
+        return sceneRepository.findByNomContainingIgnoreCase(text);
     }
     
     public Scene findOneByNom(String text) {
-        return SceneRepository.findOneByNomIgnoreCase(text);;
+        return sceneRepository.findOneByNomIgnoreCase(text);
     }
     
     public void create(Scene scene){

@@ -1,6 +1,6 @@
 package com.ada.festival.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonPropertyOrder ({ "id", "nom", "jour", "heure" })
@@ -9,9 +9,11 @@ public class Artiste {
     private final String nom;
     private String jour;
     private String heure;
-    @JsonIgnore
+    // WRITE_ONLY : on peut envoyer genreId et sceneId dans un POST, mais on ne les renvoie pas.
+    // @JsonIgnore les bloquait dans les deux sens, et POST /artistes répondait 400.
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private int genreId;
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private int sceneId;
 
     public Artiste(int id, String nom, String jour, String heure, int genreId, int sceneId) {
